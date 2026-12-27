@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 from database import add_tcg_cards
 
 TCGDEX_IMG_PREFIX = "https://assets.tcgdex.net/en/"
-WEB_PORTAL_URL = os.getenv("RENDER_EXTERNAL_URL", "https://victini.onrender.com").rstrip("/")
+WEB_PORTAL_URL = (os.getenv("WEB_PORTAL_URL") or os.getenv("RENDER_EXTERNAL_URL") or "https://victini.onrender.com").rstrip("/")
 
 TCG_RARITY_STYLE = {
     "Común": {"emoji": "⚪", "color": (160, 168, 184), "embed_color": 0x9CA3AF},
