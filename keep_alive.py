@@ -573,7 +573,11 @@ def self_ping_loop():
     Envía un ping externo cada 8 minutos a la URL pública de Render
     para evitar que el plan gratuito de Render suspenda (spin down) el contenedor tras 15 min de inactividad.
     """
-    external_url = os.environ.get("RENDER_EXTERNAL_URL", "https://victini.onrender.com").rstrip("/")
+    external_url = (
+        os.environ.get("WEB_PORTAL_URL")
+        or os.environ.get("RENDER_EXTERNAL_URL")
+        or "https://victini.onrender.com"
+    ).rstrip("/")
     ping_url = f"{external_url}/health"
     time.sleep(30)
     while True:
