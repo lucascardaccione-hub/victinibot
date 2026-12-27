@@ -335,7 +335,7 @@ async def notify_level_up(guild: discord.Guild, member: discord.Member, new_leve
         )
 
 
-WEB_PORTAL_URL = os.getenv("RENDER_EXTERNAL_URL", "https://victini.onrender.com").rstrip("/")
+WEB_PORTAL_URL = (os.getenv("WEB_PORTAL_URL") or os.getenv("RENDER_EXTERNAL_URL") or "https://victini.onrender.com").rstrip("/")
 
 
 def build_ranking_embed(
